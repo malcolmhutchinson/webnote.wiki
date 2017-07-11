@@ -1,6 +1,3 @@
-The simple syntax
-=================
-
 The simple syntax is a way of organising files and folders within a
 directory structure, such that text and html documents can be used to
 index collections of pages and image files. It employs the
