@@ -96,8 +96,7 @@ Or metadata can be returned as a list of key, value pairs:
     p.metadata.list()
 
 
-Addressing: the prefix
-----------------------
+### Addressing: the prefix
 
 Webnote takes files, and converts them into HTML code.  The location
 of a resource within a filesystem is not the same as the URL for that
@@ -141,9 +140,7 @@ The four classes in the webnote package are explained in greater
 detail in this section.
 
 
-
 ### Class `Webnote`
-
 
 Provides the `reference figures` method, which replaces a coded
 reference in the text with a block of HTML code to render the image
@@ -198,9 +195,13 @@ associated files.
     import webnote.directory
     d = directory.Directory(dirpath)
 
-Instantiation creates a model, stored as `Directory.model`. This is a dictionary
+Instantiation creates a model, stored as `Directory.model`. This is a
+dictionary, containing lists of files found within the directory. The
+lists sort pages from metadata files, from images which can be
+displayed inline, from document files and other types of file.
 
-The first thing is a list of pages:
+The lists kept in the models are usually accessed by calling methods
+on the directory object. The first thing is a list of pages:
 
     d.get_pages()
     ['page1.txt', 'page2.md', 'page3.html']
@@ -216,6 +217,15 @@ Provides methods associated with rendering a pages object. Generates
 lists of sibling pages, and child pages. Identifies metadata and
 figures for a given page. Provides links to previous and next pages in
 a sibling sequence.
+
+Instantiate a `Page` object with a document root and an address. If
+you leave the address off, the docroot index page will be sought. This
+is a page called `index.[suffix]` in the docroot directory.
+
+The class contains methods to help construct the page display
+HTML. These include the mechanisim to identify image files referenced
+in the body of the text using the figures syntax, and those images
+found in the paired directory which have not been referenced.
 
 
 ### Class `Metadata`
