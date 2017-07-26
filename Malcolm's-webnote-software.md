@@ -32,12 +32,12 @@ will have to do for now.
 The project
 -----------
 
-The repository contains Python code to impliment the simple syntax. It
+The repository contains Python code to implement the simple syntax. It
 provides classes to draw the page content in HTML, include figures and
 other image files in the body of the text, and to provide `HTML <A>` tags
 for traversing the filesystem.
 
-There is also an implimentation in Django using the classes in the
+There is also an implementation in Django using the classes in the
 Webnote project to provide a sample machine which can index files in
 user directories. This machine is intended to be accessed over the
 localhost loop.
@@ -47,7 +47,7 @@ The code
 --------
 
 The two parts of the project are separated in the code repository. The
-`webnote` directory contains the Python classes implimenting the
-simple syntax, while th `djsrv` directory contains the Django project
+`webnote` directory contains the Python classes implementing the
+simple syntax, while the `djsrv` directory contains the Django project
 code to produce a working website using the webnote classes.
 

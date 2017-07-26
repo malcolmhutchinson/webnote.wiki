@@ -1,19 +1,19 @@
 The webnote package contains a number of classes to analyse a
-filesystem directory, identify pages and ther paired directories and
+filesystem directory, identify pages and their paired directories and
 metadata files.
 
 
 
-Implimentation in Python
+Implementation in Python
 ------------------------
 
 There are four classes:
 
-1.  The superclass `Webnote` provides the
+1.  The super-class `Webnote` provides the
     `reference_figures()` method, which searches the text for the figure
     reference code and replaces it with HTML code.
 
-2.  The `Directory` class, subclasses `Webnote`. This scans a given
+2.  The `Directory` class, sub-classes `Webnote`. This scans a given
     directory, providing for lists of files by type, and giving access
     to the `reference_figures()` method from the parent class.
 
@@ -30,15 +30,20 @@ There are four classes:
 Usage
 -----
 
-The classes are intended to be used to produce HTML encoded content
-from text and image files. The first use case is indexing a directory
-for simple syntax pages.
+The classes are intended to be used to index directories contain files
+arranged according to the simple syntax, and to produce produce HTML
+encoded content from text and image files.
+
+The two main use cases are indexing a directory, and displaying a page.
+
+
+### Indexing a directory
 
     webnote.directory.Directory(dirpath)
 
 The creates a Directory object which offers lists of pages and other
-files within the directry `dirpath`. Most of these lists will be
-returned as tuples containing an html link and a string:
+files within the directory `dirpath`. Most of these lists will be
+returned as tuples containing an HTML link and a string:
 
     [
         ('page1.txt', 'Page 1'),
@@ -56,35 +61,96 @@ template language):
     </ol>
 
 
+### Displaying a page
 
+Create a page object with a document root directory, and an address to
+the page within that docroot:
+
+    p = webnote.page.Page(docroot, address)
+
+The content can be rendered as a string of HTML code:
+
+    p.content()
+
+A (link, text) tuple linking to the page's parent:
+
+    p.parent()
+
+Lists of (link, text) tuples indexing the page's children and
+siblings:
+
+    p.children()
+    p.siblings()
+
+Breadcrumbs: a list of links up through the hierarchy to the document root:
+
+    p.breadcrumbs()
+
+Metadata can be displayed as a table, or a set of HTML `<meta>` tags:
+
+    p.metadata.table()
+    p.metadata.metatag()
+
+Or metadata can be returned as a list of key, value pairs:
+
+    p.metadata.list()
 
 
 Addressing: the prefix
 ----------------------
 
-Webnote takes files, and converts them into html code.  The location
+Webnote takes files, and converts them into HTML code.  The location
 of a resource within a filesystem is not the same as the url for that
-object. We need a way of telling webnote how to form the urls it
+object. We need a way of telling webnote how to form the URLs it
 returns.
 
-We do this by supplying a prefix. It can be set when the directory or
-page object is created, or when the list of urls is called.
+For example, you may have an archive called "notebook", in your home
+directory at `/home/malcolm/notebook`. You want the url to be
+something different, like `localhost/notebook`. You can set this when
+you call a `Page` object by supplying the `prefix` argument:
+
+    p = webnote.page.Page(docroot, address, prefix='/notebook')
+
+Alternatively, the prefix can be given when you call any link or list
+of links:
+
+    p.children(prefix='/notebook')
+    
+This will alter the link part of any (link, text) tuple, prepending
+the prefix. 
+
+The prefix argument works on directory objects, too.
+
+Listing a directory, adding prefix on instantiation:
+
+    w = webnote.directory.Directory(dirpath, prefix='url/prefix/path')
+
+Listing a directory, adding prefix on the siblings list:
+
+    w = webnote.directory.Directory(dirpath)
+    sibs = w.siblings(prefix='url/prefix/path')
+
+You can override a prefix set on instantiation by setting it on the
+method call.
+    
+
+The Webnote classes
+------------------
+
+The four classes in the webnote package are explained in greater
+detail in this section.
 
 
-Superclass `Webnote`
+
+Super class `Webnote`
 --------------------
 
-Provides the `reference figures` methodm which replaces a coded
-reference in the text with a block of HTL code to render the image in
-line.
+Provides the `reference figures` method, which replaces a coded
+reference in the text with a block of HTML code to render the image
+inline.
 
-
-This is the super class, which is the basis of the `Directory` and
-`Page` classes.
-
-The central purpose of this class it to provide the
-`(reference_figures)` method, which translates figure references
-within the text into HTML code.
+The `Directory` and `Page` classes are subclassed from this, so they
+each inherit the `reference_figures` method.
 
 Given a source text containing references to image files in
 the simple syntax format of:
@@ -93,7 +159,7 @@ the simple syntax format of:
 
 And the name of a directory in which to find the image files,
 return a copy of the text with figure/caption references
-converted to a valid html div string, and a list of
+converted to a valid HTML div string, and a list of
 unreferenced figures. The HTML structure looks like:
 
     <div class='figure'>
@@ -152,7 +218,7 @@ Class `Page`
 Provides methods associated with rendering a pages object. Generates
 lists of sibling pages, and child pages. Identifies metadata and
 figures for a given page. Provides links to previous and next pages in
-a silbling sequence.
+a sibling sequence.
 
 
 Class `Metadata`

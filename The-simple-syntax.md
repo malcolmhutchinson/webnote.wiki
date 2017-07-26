@@ -1,5 +1,5 @@
 The simple syntax is a way of organising files and folders within a
-directory structure, such that text and html documents can be used to
+directory structure, such that text and HTML documents can be used to
 index collections of pages and image files. It employs the
 hierarchical nature of a filesystem to group documents together and
 automatically index them.
@@ -7,11 +7,11 @@ automatically index them.
 It was inspired by Dave Gruber's Markdown, a syntax permitting easy
 writing for the web. The idea was to expand markdown to include
 structuring collections of documents in a filesystem of folders and
-subfolders, and using software in a webserver to provide links between
+sub folders, and using software in a webserver to provide links between
 them.
 
 The simple syntax provides for a set of predictable filenames which
-are human- and machine-readable, and which relate text or html
+are human- and machine-readable, and which relate text or HTML
 documents to other files, like images and figures. 
 
 For example, if you want to start writing a book, you would create a
@@ -84,7 +84,7 @@ present the contents of the file, and then a list of page files within
 the directory:
 
     Contents of the file blog, which may be any text and may be
-    intended to be marked down. It may also contain html code and
+    intended to be marked down. It may also contain HTML code and
     references to image files in the directory paired with this file.
 
     -- (hr) ------------------------------------------------------------
@@ -118,7 +118,7 @@ An _archive_ is a filesystem below a particular directory (the
 _docroot_) in which the files conform to the naming conventions
 specified in the simple syntax.
 
-A _page_ is a text or html file. The contents of a page are intended
+A _page_ is a text or HTML file. The contents of a page are intended
 to be displayed in a browser.
 
 Being a file, a page exists inside a directory. This directory is the
@@ -151,11 +151,11 @@ full filesystem path.
     path/to/dir/               Document root (docroot).
         blog/                  Directory pared with blog.txt.
             entry1/            Directory paired with blog/entry1.txt.
-                image1.jpg     Image refered to in blog/entry1.txt.
-                image2.jpg     Image refered to in blog/entry1.txt.
+                image1.jpg     Image referred to in blog/entry1.txt.
+                image2.jpg     Image referred to in blog/entry1.txt.
             entry2/            Directory paired with blog/entry2.txt.
-                image3.jpg     Image refered to in blog/entry2.txt.
-                image4.jpg     Image refered to in blog/entry2.txt.
+                image3.jpg     Image referred to in blog/entry2.txt.
+                image4.jpg     Image referred to in blog/entry2.txt.
             meta/              Metadata for children of blog.txt.
                 entry1.meta    Metadata for blog/entry1.txt (metafile1).
                 entry2.meta    Metadata for blog/entry2.txt.
@@ -164,8 +164,8 @@ full filesystem path.
             entry1.txt         Blog entry - text content.
             entry2.txt         Blog entry - text content.
             entry3.txt         Blog entry - text content.
-            img5.jpg           Image refered to in blog.txt.
-            img6.jpg           Image refered to in blog.txt.
+            img5.jpg           Image referred to in blog.txt.
+            img6.jpg           Image referred to in blog.txt.
         blog.meta              Metadata file for blog.txt.
         blog.txt               Introduction to blogs - text content.
 
@@ -187,7 +187,7 @@ This is explained in greater detail in the section on metadata, below.
 A figure is any image file in the paired folder of a type which can be
 displayed in a browser. This includes .jpg, .png, and .svg files.
 
-Any such file can be inserted at any point in the text by encodng a
+Any such file can be inserted at any point in the text by encoding a
 link including the filename and a caption, encased in double square
 brackets:
 
@@ -204,7 +204,7 @@ This will be translated into the following HTML:
     </div>
 
 You can cause the image file to be displayed as a float to the left or
-right by preceeding the filename with the code `L:` or `R:`, This
+right by preceding the filename with the code `L:` or `R:`, This
 renames the enclosing `<div>` tag with `class=figure-left` or
 `class='figure-right`.
 
@@ -327,7 +327,7 @@ The file `captions.csv` contains at least two columns, being
 If a CSV file is present, and if it contains those two columns, it
 will be used to supply captions with images. 
 
-The directory `img_1024` is optional. Any directory begining with
+The directory `img_1024` is optional. Any directory beginning with
 `img_` will be searched for filenames corresponding to the files in
 the current directory. This is used to keep high-resolution copies of
 figures and image files which can be displayed separately on request.
