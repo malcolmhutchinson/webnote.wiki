@@ -146,8 +146,8 @@ Just a list of the filenames of all files with suffixes listed in
 
 
 
-Class Page
-----------
+Class `Page`
+------------
 
 Provides methods associated with rendering a pages object. Generates
 lists of sibling pages, and child pages. Identifies metadata and
@@ -155,11 +155,13 @@ figures for a given page. Provides links to previous and next pages in
 a silbling sequence.
 
 
-Class Metadata
--------------
+Class `Metadata`
+---------------
 
 Provides metadata services for a `Page` object. Finds associated
 metadata files. Reads and writes metadata formatted strings
 (metastring). Provides HTML output for standard lists of Dublin Core
 metadata. Translates between various metadata encodings and formats
 (eg, HTML META <--> metastring.
+
+This class is usually accessed from a `Page` object.

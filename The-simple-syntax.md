@@ -121,14 +121,16 @@ specified in the simple syntax.
 A _page_ is a text or html file. The contents of a page are intended
 to be displayed in a browser.
 
-Being a file, a page exists in a directory, and it may have
-_siblings_.  Siblings are other pages in the same directory.
+Being a file, a page exists inside a directory. This directory is the
+_parent_. There may be other page files in the parent. These are the
+file's _siblings_.
 
 A page may also have _children_. These are pages in a directory with
 the same basename as the file (the paired directory). This directory
-may contain more pages, or it may have image files or document files
-or a combination of any. All of the files in this directory are owned
-by the text file with the same basename as the directory.
+may contain more pages, or it may have image files, document files or
+metadata files, or a combination of any. All of the files in this
+directory are owned by the text file with the same basename as the
+directory.
 
 A page may have a _metafile_ associated with it. This is a text file
 with the same basename and the suffix `.meta`. It is found in one of
@@ -155,9 +157,10 @@ full filesystem path.
                 image3.jpg     Image refered to in blog/entry2.txt.
                 image4.jpg     Image refered to in blog/entry2.txt.
             meta/              Metadata for children of blog.txt.
-                entry1.meta    Metadata for blog/entry1.txt.
+                entry1.meta    Metadata for blog/entry1.txt (metafile1).
                 entry2.meta    Metadata for blog/entry2.txt.
                 entry3.meta    Metadata for blog/entry3.txt.
+            entry1.meta        Metadata for blog/entry1.txt (metafile2).
             entry1.txt         Blog entry - text content.
             entry2.txt         Blog entry - text content.
             entry3.txt         Blog entry - text content.
@@ -165,6 +168,18 @@ full filesystem path.
             img6.jpg           Image refered to in blog.txt.
         blog.meta              Metadata file for blog.txt.
         blog.txt               Introduction to blogs - text content.
+
+This example filesystem will be used to illustrate the rules. Note the
+existence of two files called `entry1.meta`; one in the directory
+`blog/` and the other in `blog/example1/`.
+
+Metafiles can be found in:
+
+-   The pared directory,
+-   the parent directory,
+-   a directory called 'meta' in the parent.
+
+This is explained in greater detail in the section on metadata, below.
 
 
 ### Inserting figures
