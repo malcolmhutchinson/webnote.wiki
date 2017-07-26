@@ -100,13 +100,13 @@ Addressing: the prefix
 ----------------------
 
 Webnote takes files, and converts them into HTML code.  The location
-of a resource within a filesystem is not the same as the url for that
+of a resource within a filesystem is not the same as the URL for that
 object. We need a way of telling webnote how to form the URLs it
 returns.
 
 For example, you may have an archive called "notebook", in your home
 directory at `/home/malcolm/notebook`. You want the url to be
-something different, like `localhost/notebook`. You can set this when
+something different, like `[hostname]/notebook`. You can set this when
 you call a `Page` object by supplying the `prefix` argument:
 
     p = webnote.page.Page(docroot, address, prefix='/notebook')
@@ -142,8 +142,8 @@ detail in this section.
 
 
 
-Super class `Webnote`
---------------------
+### Class `Webnote`
+
 
 Provides the `reference figures` method, which replaces a coded
 reference in the text with a block of HTML code to render the image
@@ -188,9 +188,7 @@ change to:
     <div class='figure-right'>
 
 
-Class `Directory`
-------------------
-
+### Class `Directory`
 
 This builds a model of the directory space, determining which files
 constitute pages under the simple syntax. It provides a set of lists;
@@ -212,8 +210,7 @@ Just a list of the filenames of all files with suffixes listed in
 
 
 
-Class `Page`
-------------
+### Class `Page`
 
 Provides methods associated with rendering a pages object. Generates
 lists of sibling pages, and child pages. Identifies metadata and
@@ -221,8 +218,7 @@ figures for a given page. Provides links to previous and next pages in
 a sibling sequence.
 
 
-Class `Metadata`
----------------
+### Class `Metadata`
 
 Provides metadata services for a `Page` object. Finds associated
 metadata files. Reads and writes metadata formatted strings
