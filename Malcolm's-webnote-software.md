@@ -4,9 +4,10 @@ webserver
 The webnote project provides software to implement a simple syntax of
 text and image files within a filesystem such that the files can be
 served in a webserver and linked together. The syntax is inspired by
-Dave Gruber's markdown syntax for creating readable text files which
-can be easily marked into HTML code. I have defined the syntax in the
-wiki page [Simple syntax](https://github.com/malcolmhutchinson/webnote/wiki/The-simple-syntax).
+Dave Gruber's markdown for creating readable text files which can be
+easily marked into HTML code. I have defined the syntax in the wiki
+page
+[Simple syntax](https://github.com/malcolmhutchinson/webnote/wiki/The-simple-syntax).
 
 
 Background
