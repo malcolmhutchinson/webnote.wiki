@@ -32,13 +32,14 @@ There are four classes:
 Usage
 -----
 
-The classes are intended to be used to index directories contain files
-arranged according to the simple syntax, and to produce produce HTML
+The classes are intended to be used to index directories containing files
+arranged according to the simple syntax, and to produce HTML
 encoded content from text and image files.
 
 The two main use cases are: indexing a directory; and displaying a
-page. The `reference_figures` method can also be called with a source
-string without needing a `Page` object.
+page. The `reference_figures()` method can also be called with a source
+string without needing a `Page` object. This is explained in the
+section on using the `reference_figures()` method.
 
 
 ### Indexing a directory
@@ -48,7 +49,7 @@ base url. An optional sort flag defaults to `True`:
 
     webnote.directory.Directory(dirpath, baseurl, sort=True)
 
-The creates a Directory object which offers lists of pages and other
+The creates a `Directory` object which offers lists of pages and other
 files within the directory `dirpath`. Most of these lists will be
 returned as tuples containing an HTML link and a string:
 
@@ -111,7 +112,9 @@ Or as individual field values:
     p.metadata.author()
     p.metadata.contributors()
     ...
-    
+
+
+
 
 ### Addressing: the `baseurl` argument
 
@@ -125,15 +128,15 @@ directory at `/home/malcolm/notebook`. You want the url to be
 something different, like `[hostname]/notebook`. You can set this when
 you call a `Page` object by supplying the `baseurl` argument:
 
-    p = webnote.page.Page(docroot, baseurl='/notebook', address)
+    p = webnote.page.Page(docroot='/home/malcolm/notebook', baseurl='/notebook', address='page1')
 
 Alternatively, the `baseurl` can be given when you call any link or list
 of links:
 
     p.children(baseurl='/notebook')
     
-This will alter the link part of any (link, text) tuple, prepending
-the string value of `baseurl`. 
+This will overide the link part of any (link, text) tuple, replacing
+any existing string value of `baseurl`. 
 
 The `baseurl` argument works on `Directory` objects, too.
 
@@ -141,12 +144,15 @@ Creating a `Directory` object, adding `baseurl` on instantiation:
 
     w = webnote.directory.Directory(dirpath, baseurl='url/baseurl/path')
 
-Listing the siblings of a page, adding `baseurl` on calling the method:
+Listing the pages in a directory, adding `baseurl` on calling the method:
 
-    w = webnote.directory.Directory(dirpath)
-    sibs = w.siblings(baseurl='/baseurl/path')
+    d = webnote.directory.Directory(dirpath, baseurl='/original/url')
+    sibs = d.pages(baseurl='/replaced/url')
 
-This override any value for `baseurl` given on instantiation.
+This will override the value for `baseurl` given on instantiation, and
+return links containing `/replaced/url`.
+
+
 
 
 ### Using `reference_figures()`
@@ -155,8 +161,11 @@ The `reference_figures()` method on the `Webnote` class can be passed
 a string containing markdown-formatted text, and a list of image files
 
     w = webnote.webnote.Webnote()
-    (text, unref_figs) = w.reference_figures(
-        source_text, baseurl,  directory=None, figures=None)
+    (text, unref_figs) = w.reference_figures(source, baseurl, figures=None)
+
+This method is usually called internally by a `Page` object, when the
+methods `content()` or `unref_figs()` are used. 
+
 
 In this usage, the `source_text` is a string containing references to
 image files in the simple syntax of:
@@ -169,6 +178,31 @@ the function returns a string containing the source, with figure
 references replaced with HTML code, abnd a list of filenames which
 were not found in the the source text. These are the unreferenced
 figures.
+
+
+### Page text from another source
+
+The `recerence_figures()` method requires a source text containing
+reference to image files, and a list of image files to choose from. It
+returns a copy if the source with any figure references replaced with
+HTML code including an `<img src='' alt='' />` tag pointing to a
+file. It als needs a `baseurl` to form the `src` attribute properly.
+
+Calling `reference_figures()` from a `Page` object supplies these
+things from attributes in the `Page`, including the source text read
+from a file. But suppose you want to process a text which you get from
+a database record, or some other source?
+
+Call `reference_figures()` on a `Directory` object given your
+directory of image objects, and supply the source text as an argument:
+
+    imagedir = "/path/to/directory/with/image/files"
+    baseurl = "/some/url/string"
+    source = "Whatever your source text is."
+    
+    d = webnote.directory.Directory(imagedir, baseurl)
+    (text, unref_figs) = d.reference_figures(source, baseurl) 
+
 
 
 The Webnote classes
@@ -343,4 +377,4 @@ The `rights()` method does a little more than concatenate duplicate
 elements. It replaces code text in the field with a string of HTML
 code expanding vaues like `cc-by` into a link and text for the
 Creative Commons license. Codes expanding licenses for the `dc.rights`
-field are described in `settings.LICENSES'.
+field are described in `settings.LICENSES`.

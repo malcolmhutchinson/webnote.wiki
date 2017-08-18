@@ -149,25 +149,28 @@ full filesystem path.
 ### Example filesystem 
 
     path/to/dir/               Document root (docroot).
-        blog/                  Directory pared with blog.txt.
-            entry1/            Directory paired with blog/entry1.txt.
-                image1.jpg     Image referred to in blog/entry1.txt.
-                image2.jpg     Image referred to in blog/entry1.txt.
-            entry2/            Directory paired with blog/entry2.txt.
-                image3.jpg     Image referred to in blog/entry2.txt.
-                image4.jpg     Image referred to in blog/entry2.txt.
-            meta/              Metadata for children of blog.txt.
-                entry1.meta    Metadata for blog/entry1.txt (metafile1).
-                entry2.meta    Metadata for blog/entry2.txt.
-                entry3.meta    Metadata for blog/entry3.txt.
-            entry1.meta        Metadata for blog/entry1.txt (metafile2).
-            entry1.txt         Blog entry - text content.
+        blog/                  Directory pared with blog.md.
+            entry1/            Directory paired with blog/entry1.
+                image3.jpg     Image referred to in blog/entry2.
+                image4.jpg     Image referred to in blog/entry2.
+            entry2/            Directory paired with blog/entry2.
+                img5.jpg       Image referred to in entry2.
+                img6.jpg       Image referred to in entry2.
+            entry3/            Directory paired with blog/entry3.
+                empty
+            meta/              Metadata for children of blog.md.
+                entry1.meta    Metadata for blog/entry1(metafile1).
+                entry2.meta    Metadata for blog/entry2.
+                entry3.meta    Metadata for blog/entry3.
+            entry1.meta        Metadata for blog/entry1 (metafile2).
+            entry1.md          Blog entry - markdown content.
             entry2.txt         Blog entry - text content.
-            entry3.txt         Blog entry - text content.
-            img5.jpg           Image referred to in blog.txt.
-            img6.jpg           Image referred to in blog.txt.
-        blog.meta              Metadata file for blog.txt.
-        blog.txt               Introduction to blogs - text content.
+            entry3.html        Blog entry - html content.
+            image1.jpg         Image referred to in blog.
+            image2.jpg         Image referred to in blog.
+        meta/
+            blog.meta          Metadata file for blog.md.
+        blog.md                Introduction to blogs - markdown content.
 
 This example filesystem will be used to illustrate the rules. Note the
 existence of two files called `entry1.meta`; one in the directory
