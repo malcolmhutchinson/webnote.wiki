@@ -29,6 +29,7 @@ There are four classes:
     files, and outputting metadata in HTML and other formats.
 
 
+
 Usage
 -----
 
@@ -36,8 +37,12 @@ The classes are intended to be used to index directories containing files
 arranged according to the simple syntax, and to produce HTML
 encoded content from text and image files.
 
-The two main use cases are: indexing a directory; and displaying a
-page. The `reference_figures()` method can also be called with a source
+The two main use cases are:
+
+1.  Indexing a directory;
+2.  displaying a page.
+
+The `reference_figures()` method can also be called with a source
 string without needing a `Page` object. This is explained in the
 section on using the `reference_figures()` method.
 
@@ -68,20 +73,39 @@ template language):
     {% endfor %}
     </ol>
 
+This form is common in webnote classes, and is called the (link, text)
+tuple. 
+
 The `Directory` object also identifies other files by type, and can
 list these, too. File types are identified by filename suffix, and are
 described in `webnote.settings.SUFFIX`.
 
+
 ### Displaying a page
 
 Create a page object with a document root directory, a base url and
-an address to the page within that docroot:
+an address to the page within that docroot. So, for a markdown file at
+`/your/archive/page1.md`, which you wish to address with the url
+`/archive/page1`, you would do this:
+
+    docroot = "/your/archive"
+    baseurl = "/archive"
+    address = "page1"
 
     p = webnote.page.Page(docroot, baseurl, address)
 
+Notice that you leave the file suffix off the address.
+
 The `address` string is appended to either `docroot` or `baseurl` to
 form file paths and url identifiers. So it can find a source file at
-`docroot/address`, and the url can be formed as `baseurl/address`.
+`/your/archive/page1[some page suffix]`, and the url can be formed as
+`/archive/page1`.
+
+The `Page` object will search the contents of the directory at
+`docroot + address` for files with a suffix in the
+`settings.SUFFIX['page']` list. As soon as it finds one, it stops
+looking, so the order of things in that settings variable is
+important. 
 
 The content can be rendered as a string of HTML code:
 
@@ -97,7 +121,8 @@ siblings:
     p.children()
     p.siblings()
 
-Breadcrumbs: a list of links up through the hierarchy to the document root:
+Breadcrumbs: a list of (link, text) tuples up through the hierarchy to
+the document root:
 
     p.breadcrumbs()
 
@@ -128,7 +153,8 @@ directory at `/home/malcolm/notebook`. You want the url to be
 something different, like `[hostname]/notebook`. You can set this when
 you call a `Page` object by supplying the `baseurl` argument:
 
-    p = webnote.page.Page(docroot='/home/malcolm/notebook', baseurl='/notebook', address='page1')
+    p = webnote.page.Page(docroot='/home/malcolm/notebook',
+                          baseurl='/notebook', address='page1')
 
 Alternatively, the `baseurl` can be given when you call any link or list
 of links:
@@ -142,12 +168,13 @@ The `baseurl` argument works on `Directory` objects, too.
 
 Creating a `Directory` object, adding `baseurl` on instantiation:
 
-    w = webnote.directory.Directory(dirpath, baseurl='url/baseurl/path')
+    w = webnote.directory.Directory(
+        dirpath='path/to/dir, baseurl='/url/baseurl')
 
 Listing the pages in a directory, adding `baseurl` on calling the method:
 
     d = webnote.directory.Directory(dirpath, baseurl='/original/url')
-    sibs = d.pages(baseurl='/replaced/url')
+    pages = d.pages(baseurl='/replaced/url')
 
 This will override the value for `baseurl` given on instantiation, and
 return links containing `/replaced/url`.
@@ -158,50 +185,59 @@ return links containing `/replaced/url`.
 ### Using `reference_figures()`
 
 The `reference_figures()` method on the `Webnote` class can be passed
-a string containing markdown-formatted text, and a list of image files
+a string containing markdown-formatted text, and a list of image files:
 
+
+    source = "Some long text containing figure references..."
+    baseurl = "/base/url"
+    figures = ['figure1.jpg', 'figure2.png', 'figure3.svg']
+    
     w = webnote.webnote.Webnote()
-    (text, unref_figs) = w.reference_figures(source, baseurl, figures=None)
+    (text, unref_figs) = w.reference_figures(source, baseurl, figures)
+
+The method will search the `source` string for instances of figure insert
+codes:
+
+    [[filename.jpg Everything after the space is a caption.]]
+
+It is the job of the `reference_figures()` method to locate these
+codes and replace them with this:
+
+    <div class='figure'>
+
+        <img src='/base/url/filename.jpg' alt='filename.jpg' />
+
+        <p class='caption'>Everything after the space is a caption.</p>
+
+    </div>
+
+The method returns a tuple; `(text, unref_figs)`, with the first
+entity being a string containing the source processed for image codes,
+and the second, a list of the image files which have not been
+referenced in the source.
 
 This method is usually called internally by a `Page` object, when the
-methods `content()` or `unref_figs()` are used. 
+methods `content()` or `unref_figs()` are used. This usage supplies
+the content of the page file as `source`, and the list of figures from
+it's paired directory.
+
+The `reference figures()` method can be called from a `Directory`
+object too. In this case, the source string must be supplied, and the
+list of figures comes from the `Directory` object.
+
+    dirpath = "/path/to/directory"
+    baseurl = "/base/url"
+
+    d = webnote.directory.Directory(dirpath, baseurl)
+
+    source = "Some long text containing figure references..."
+    (text, unref_figs) = d.reference_figures(source)
+
+This method enables the referencing of figures found as files in a
+directory, while the source text comes from somewhere else (e.g. a
+database record).
 
 
-In this usage, the `source_text` is a string containing references to
-image files in the simple syntax of:
-
-    [[image.jpg Anything following the first space is a caption.]]
-
-A `Directory` object representing the place where figure files are
-stored can be passed, or a list of figure filenames. In either case,
-the function returns a string containing the source, with figure
-references replaced with HTML code, abnd a list of filenames which
-were not found in the the source text. These are the unreferenced
-figures.
-
-
-### Page text from another source
-
-The `recerence_figures()` method requires a source text containing
-reference to image files, and a list of image files to choose from. It
-returns a copy if the source with any figure references replaced with
-HTML code including an `<img src='' alt='' />` tag pointing to a
-file. It als needs a `baseurl` to form the `src` attribute properly.
-
-Calling `reference_figures()` from a `Page` object supplies these
-things from attributes in the `Page`, including the source text read
-from a file. But suppose you want to process a text which you get from
-a database record, or some other source?
-
-Call `reference_figures()` on a `Directory` object given your
-directory of image objects, and supply the source text as an argument:
-
-    imagedir = "/path/to/directory/with/image/files"
-    baseurl = "/some/url/string"
-    source = "Whatever your source text is."
-    
-    d = webnote.directory.Directory(imagedir, baseurl)
-    (text, unref_figs) = d.reference_figures(source, baseurl) 
 
 
 
@@ -214,36 +250,25 @@ detail in this section.
 
 ### Class `Webnote`
 
-Provides the `reference_figures` method, which replaces a coded
+Provides the `reference_figures()` method, which replaces a coded
 reference in the text with a block of HTML code to render the image
 inline.
 
 The `Directory` and `Page` classes are subclassed from this, so they
 each inherit the `reference_figures` method.
 
-Given a source text containing references to image files in
-the simple syntax format of:
+Impliments the simple syntax image insert code, whereby a filename and
+caption are specified between double square brackets:
 
     [[image.jpg Anything following the first space is a caption.]]
-
-And the name of a directory in which to find the image files,
-return a copy of the text with figure/caption references
-converted to a valid HTML div string, and a list of
-unreferenced figures. The HTML structure looks like:
-
-    <div class='figure'>
-        <img src='baseurl/image.jpg' alt='image.jpg' />
-        <p class='caption'>Anything following the first space
-        is a caption.</p>
-    </div>
 
 An alternative syntax is:
 
     [[L:image.jpg Caption after first space...]]
     [[R:image.jpg Caption after first space...]]
 
-Making L/R: the first two characters will cause the output to
-change to:
+Making 'L' or 'R' with a colon ':' the first two characters will cause
+the output to change to:
 
     <div class='figure-left'> or
     <div class='figure-right'>
@@ -264,13 +289,13 @@ associated files.
     d = directory.Directory(dirpath)
 
 Instantiation creates a model of the directory contents, stored as
-`Directory.model`. This is a dictionary, containing lists of files
-found within the directory, categorised by type. The lists sort pages
-from metadata files, from images which can be displayed inline, from
-document files and other types of file.
+`Directory.model`. This is a Python dictionary, containing lists of
+files found within the directory, categorised by type. The lists sort
+pages from metadata files, from images which can be displayed inline,
+from document files and other types of file.
 
 Document types are determined by the filename suffix, and are
-described in the dictionary `settings.SUFFIX`.
+described in `webnote.settings.SUFFIX`.
 
 The lists kept in the models are usually accessed by calling methods
 on the directory object. The first thing is a list of pages:
@@ -285,6 +310,20 @@ on the directory object. The first thing is a list of pages:
 Returns a list of (link, text) tuples which can be used in
 constructing HTML `<A>` tags.
 
+Lists of other file types can also be called:
+
+    d.all_files()
+    d.datafiles()
+    d.documents()
+    d.figures()
+    d.hiddenfiles()
+    d.hiresimages()
+    d.htmlfiles()
+    d.metafiles()
+    d.tempfiles()
+    d.textiles()
+    
+    
 
 ### Class `Page`
 
@@ -371,10 +410,33 @@ Or as individual values:
     Page.metadata.title()
 
 These methods will concatenate duplicated records using a semicolon
-`;` as separator.
+`;` as separator. Lines in the metafile like this:
+
+    DC.contributor:  Smith, I.
+    DC.contributor;  Jones, P.
+
+Would be rendered as:
+
+    Smith, I.; Jones, P.
 
 The `rights()` method does a little more than concatenate duplicate
 elements. It replaces code text in the field with a string of HTML
 code expanding vaues like `cc-by` into a link and text for the
 Creative Commons license. Codes expanding licenses for the `dc.rights`
 field are described in `settings.LICENSES`.
+
+This is a dictionary, with keys pointing to (link, text) tuples which
+enable the writer to use codes in the `DC.rights` field which can be
+expanded out to HTML links. The Creative Commons licenses are supplied
+as examples:
+
+    LICENSES = {
+        'cc-by': (
+            'http://creativecommons.org/licenses/by/4.0/',
+            'Creative Commons Attribution 4.0'
+        ),
+        ...
+    }
+
+A value of "cc-by" in the rights field can then be displayed as the
+license name with a link to the CC website.
