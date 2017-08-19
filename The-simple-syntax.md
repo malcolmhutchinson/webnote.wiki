@@ -12,7 +12,7 @@ them.
 
 The simple syntax provides for a set of predictable filenames which
 are human- and machine-readable, and which relate text or HTML
-documents to other files, like images and figures. 
+documents to other files, like images and figures.
 
 For example, if you want to start writing a book, you would create a
 folder called `MyBook`. Into this folder, you create text files for
@@ -30,7 +30,7 @@ image viewer. Files can be edited directly with a text editor, or with
 forms provided by the webnote webserver software.
 
 Convenient means of attaching metadata to documents and files is also
-provided. 
+provided.
 
 
 
@@ -66,7 +66,7 @@ called an archive. It starts at a document root, or `docroot`.
 
 ### Example file structure
 
-Within a given directory, 
+Within a given directory,
 
     path/to/dir/               This is the docroot. It is also the
                                name of the archive.
@@ -123,13 +123,13 @@ to be displayed in a browser.
 
 Being a file, a page exists inside a directory. This directory is the
 _parent_. There may be other page files in the parent. These are the
-file's _siblings_.
+page's _siblings_.
 
 A page may also have _children_. These are pages in a directory with
 the same basename as the file (the paired directory). This directory
 may contain more pages, or it may have image files, document files or
 metadata files, or a combination of any. All of the files in this
-directory are owned by the text file with the same basename as the
+directory are owned by the page with the same basename as the
 directory.
 
 A page may have a _metafile_ associated with it. This is a text file
@@ -146,7 +146,7 @@ a URL. The address points to the page file and is translated into a
 full filesystem path.
 
 
-### Example filesystem 
+### Example filesystem
 
     path/to/dir/               Document root (docroot).
         blog/                  Directory pared with blog.md.
@@ -247,7 +247,7 @@ type, with these types identified:
     figure         Any inline image format, including JPG, SVG, PNG etc.
     html           A text-encoded file containing HTML.
     img_hires      TIFF and other image files not inline-able.
-    meta           Metadata files. 
+    meta           Metadata files.
     text           A text document intended for markdown.
 
 Data files can be used to index directories of filenames.
@@ -262,18 +262,13 @@ in the text can be listed at the end of that text.
 ### Search locations
 
 When searching for expected associated files, finding one causes the
-machine to stop looking. That is, the first one it finds will be used. 
+machine to stop looking. That is, the first one it finds will be used.
 
-Metafile: 
+Metafile:
 
 1.  In the file's parent directory (same directory as the file itself).
 1.  In a directory called `meta` in the file's parent directory.
 1.  In the file's paired directory.
-
-Image index file
-
-1.  In the same folder as the collection of images.
-1.  Filename can be _anything_`.csv`.
 
 
 Special case: the document root
@@ -286,72 +281,12 @@ from here. The children of the docroot are the siblings; all pages in
 the document root directory.
 
 Pointing the browser at the docroot should display the contents of an
-index file. This should be called `index.txt` or `index.html` and be
-in the document root directory.
-
-The index will not appear on the list of docroot siblings.
+index file. This should be called `index.html` or `index.md` or
+`index.txt` and be in the document root directory.
 
 In this case, the siblings become the first-level divisions of the
 archive. You might have "MyBook" as one of these divisions,
 "FieldNotes" as another.
-
-
-Images & figures
-----------------
-
-Any image files of type png, jpg, gif, svg, which can be displayed
-inline, can be put into the paired directory, and will be
-displayed with the paired file.
-
-    gallery
-        img_1024/
-            img1.jpg  } High resolution
-            img2.jpg  }
-            img3.jpg  }
-        img1.jpg      } Low resolution
-        img2.jpg      }
-        img3.jpg      }
-        captions.csv
-    gallery.txt
-
-Requesting `gallery/` as a URL should display the contents of the file
-`gallery.txt`, with any referenced images displayed inline in the
-text. Any unreferenced images will be displayed in sorted order below
-the text.
-
-If the text file `gallery.txt` is absent, the images in the directory can
-be displayed as a list of filenames, with whatever data is available from
-the exif set, and from any meta file present in the directory.
-
-The file `captions.csv` contains at least two columns, being
-`filename` and `caption`. It can be called anything ending in
-`.csv`. The machine will use the first CSV file it finds.
-
-If a CSV file is present, and if it contains those two columns, it
-will be used to supply captions with images. 
-
-The directory `img_1024` is optional. Any directory beginning with
-`img_` will be searched for filenames corresponding to the files in
-the current directory. This is used to keep high-resolution copies of
-figures and image files which can be displayed separately on request.
-
-If more than one directory with this prefix is found, more policy will
-have to be written.
-
-
-### CSV syntax
-
-The first file with a suffix `.csv` found in the directory will be
-used to index the images there. It may have the following columns --
-an asterisk denotes the column is required.
-
-    filename  *      The image filename.
-    caption   *      Short text line.
-    title            Title to use when presenting the image.
-
-There may be scope for including Dublin Core fields in this index
-file, also.
-
 
 
 Metadata
@@ -360,7 +295,7 @@ Metadata
 Metadata for a given text file can be stored in a file with a `.meta`
 suffix. The machine will search for a file named `blog.meta` in the
 file's parent directory, in a directory called `meta` in the
-parent directory, and in the file's paired directory. 
+parent directory, and in the file's paired directory.
 
     path/to/dir/
         blog/
@@ -398,3 +333,61 @@ below the text from the paired file, unless referenced with the
 [filename caption]] syntax in the contents of the text file.
 
 
+Images & figures
+----------------
+
+Any image files of type png, jpg, gif, svg, which can be displayed
+inline, can be put into the paired directory, and will be
+displayed with the paired file.
+
+    gallery
+        img_1024/
+            img1.jpg  } High resolution
+            img2.jpg  }
+            img3.jpg  }
+        img1.jpg      } Low resolution
+        img2.jpg      }
+        img3.jpg      }
+        captions.csv
+    gallery.txt
+
+The gallery handling hasn't been implimented yet, and so these
+descriptions should be seen as provisional.
+
+Requesting `gallery/` as a URL should display the contents of the file
+`gallery.txt`, with any referenced images displayed inline in the
+text. Any unreferenced images will be displayed in sorted order below
+the text.
+
+If the text file `gallery.txt` is absent, the images in the directory can
+be displayed as a list of filenames, with whatever data is available from
+the exif set, and from any meta file present in the directory.
+
+The file `captions.csv` contains at least two columns, being
+`filename` and `caption`. It can be called anything ending in
+`.csv`. The machine will use the first CSV file it finds.
+
+If a CSV file is present, and if it contains those two columns, it
+will be used to supply captions with images.
+
+The directory `img_1024` is optional. Any directory beginning with
+`img_` will be searched for filenames corresponding to the files in
+the current directory. This is used to keep high-resolution copies of
+figures and image files which can be displayed separately on request.
+
+If more than one directory with this prefix is found, more policy will
+have to be written.
+
+
+### CSV syntax
+
+The first file with a suffix `.csv` found in the directory will be
+used to index the images there. It may have the following columns --
+an asterisk denotes the column is required.
+
+    filename  *      The image filename.
+    caption   *      Short text line.
+    title            Title to use when presenting the image.
+
+There may be scope for including Dublin Core fields in this index
+file, also.
